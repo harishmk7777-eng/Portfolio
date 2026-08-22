@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Harish MK — Cyber Security &amp; QA Engineer</title>
+<style>
+  :root{
+    --bg:#0B1220;
+    --surface:#121A2C;
+    --surface-2:#182238;
+    --line:#24304A;
+    --text:#E7ECF3;
+    --muted:#8CA0BE;
+    --gold:#E3A857;
+    --steel:#4C8DC2;
+    --ok:#5FBF8F;
+    --mono: 'JetBrains Mono', 'Courier New', monospace;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  a{color:inherit; text-decoration:none;}
+
+  /* ---------- scanline signature ---------- */
+  .scan-rule{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin:0 0 34px 0;
+  }
+  .scan-rule .tag{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.12em;
+    color:var(--gold);
+    background:rgba(227,168,87,0.08);
+    border:1px solid rgba(227,168,87,0.35);
+    padding:4px 10px;
+    border-radius:3px;
+    white-space:nowrap;
+  }
+  .scan-rule .bar{
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg, var(--line), transparent);
+  }
+  .scan-rule .status{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.1em;
+    color:var(--ok);
+    white-space:nowrap;
+  }
+  .scan-rule .status::before{
+    content:"● ";
+  }
+
+  /* ---------- layout ---------- */
+  section{
+    padding:96px 8vw;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  @media(max-width:640px){
+    section{padding:64px 6vw;}
+  }
+
+  h1,h2,h3{font-family:var(--mono); font-weight:700; letter-spacing:-0.01em;}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,18,32,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .navwrap{
+    max-width:1180px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 8vw;
+  }
+  .logo{font-family:var(--mono); font-weight:700; font-size:15px; color:var(--text);}
+  .logo span{color:var(--gold);}
+  nav ul{list-style:none; display:flex; gap:28px;}
+  nav a{font-size:13px; color:var(--muted); font-family:var(--mono); letter-spacing:.03em;}
+  nav a:hover{color:var(--gold);}
+  @media(max-width:720px){ nav ul{display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding-top:110px;
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:56px;
+    align-items:center;
+  }
+  @media(max-width:900px){ .hero{grid-template-columns:1fr; padding-top:64px;} }
+
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:.16em;
+    color:var(--gold); text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{
+    content:""; width:8px; height:8px; border-radius:50%;
+    background:var(--ok); box-shadow:0 0 8px var(--ok);
+  }
+
+  .hero h1{
+    font-size:clamp(34px, 5vw, 56px);
+    line-height:1.08;
+    margin-bottom:20px;
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--gold);
+  }
+  .hero p.lead{
+    color:var(--muted);
+    font-size:17px;
+    max-width:52ch;
+    margin-bottom:32px;
+  }
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:13px; letter-spacing:.03em;
+    padding:12px 22px; border-radius:4px; border:1px solid var(--line);
+  }
+  .btn-primary{
+    background:var(--gold); color:#1a1305; border-color:var(--gold); font-weight:700;
+  }
+  .btn-primary:hover{opacity:.88;}
+  .btn-ghost{color:var(--text);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold);}
+
+  /* terminal card */
+  .term{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.5);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:6px;
+    padding:10px 14px; background:var(--surface-2); border-bottom:1px solid var(--line);
+  }
+  .term-bar span{width:10px; height:10px; border-radius:50%; display:inline-block;}
+  .term-bar span:nth-child(1){background:#e0605a;}
+  .term-bar span:nth-child(2){background:#e3b84f;}
+  .term-bar span:nth-child(3){background:#5fbf8f;}
+  .term-bar .fname{margin-left:10px; font-family:var(--mono); font-size:11px; color:var(--muted);}
+  .term-body{
+    padding:20px 18px; font-family:var(--mono); font-size:12.5px; color:#cfe0f2;
+  }
+  .term-body .prompt{color:var(--ok);}
+  .term-body .cmd{color:var(--text);}
+  .term-body .out{color:var(--muted); margin:4px 0 14px 0;}
+  .term-body .k{color:var(--gold);}
+
+  /* ---------- section headings ---------- */
+  .sec-head{margin-bottom:40px;}
+  .sec-head h2{font-size:26px; color:var(--text); margin-bottom:6px;}
+  .sec-head p{color:var(--muted); font-size:14px;}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid; grid-template-columns:1.3fr .7fr; gap:52px;}
+  @media(max-width:800px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{color:var(--muted); margin-bottom:16px; font-size:15px;}
+  .stat-list{display:flex; flex-direction:column; gap:0; border:1px solid var(--line); border-radius:8px; overflow:hidden;}
+  .stat-row{display:flex; justify-content:space-between; padding:16px 18px; border-bottom:1px solid var(--line); font-family:var(--mono); font-size:13px;}
+  .stat-row:last-child{border-bottom:none;}
+  .stat-row .label{color:var(--muted);}
+  .stat-row .val{color:var(--gold); font-weight:700;}
+
+  /* ---------- skills ---------- */
+  .skill-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:18px;
+  }
+  @media(max-width:800px){ .skill-grid{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:520px){ .skill-grid{grid-template-columns:1fr;} }
+  .skill-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:8px;
+    padding:22px;
+  }
+  .skill-card .icon{font-size:20px; margin-bottom:10px;}
+  .skill-card h3{font-size:14px; color:var(--text); margin-bottom:12px; letter-spacing:.02em;}
+  .chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip{
+    font-family:var(--mono); font-size:11px; color:var(--steel);
+    background:rgba(76,141,194,0.09); border:1px solid rgba(76,141,194,0.25);
+    padding:4px 8px; border-radius:3px;
+  }
+
+  /* ---------- experience ---------- */
+  .exp-item{
+    border-left:2px solid var(--line);
+    padding:0 0 36px 26px;
+    position:relative;
+  }
+  .exp-item::before{
+    content:""; position:absolute; left:-7px; top:2px;
+    width:12px; height:12px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--gold);
+  }
+  .exp-item:last-child{padding-bottom:0;}
+  .exp-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:4px;}
+  .exp-top h3{font-size:16px; color:var(--text);}
+  .exp-date{font-family:var(--mono); font-size:12px; color:var(--gold);}
+  .exp-org{color:var(--muted); font-size:13px; margin-bottom:12px; font-style:italic;}
+  .exp-item ul{padding-left:18px; color:var(--muted); font-size:14px;}
+  .exp-item li{margin-bottom:6px;}
+  .placeholder-note{
+    font-family:var(--mono); font-size:11px; color:var(--gold);
+    background:rgba(227,168,87,0.08); border:1px dashed rgba(227,168,87,0.4);
+    padding:8px 12px; border-radius:4px; margin-top:10px; display:inline-block;
+  }
+
+  /* ---------- projects ---------- */
+  .proj-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px;}
+  @media(max-width:800px){ .proj-grid{grid-template-columns:1fr;} }
+  .proj-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:8px;
+    padding:24px; display:flex; flex-direction:column; gap:12px;
+  }
+  .proj-top{display:flex; justify-content:space-between; align-items:flex-start;}
+  .proj-top h3{font-size:15px; color:var(--text);}
+  .proj-link{font-family:var(--mono); font-size:11px; color:var(--steel); border:1px solid rgba(76,141,194,.35); padding:4px 8px; border-radius:3px;}
+  .proj-link:hover{background:rgba(76,141,194,.12);}
+  .proj-card p{color:var(--muted); font-size:13.5px;}
+
+  /* ---------- contact ---------- */
+  .contact-box{
+    background:linear-gradient(135deg, var(--surface), var(--surface-2));
+    border:1px solid var(--line); border-radius:10px;
+    padding:48px; text-align:center;
+  }
+  .contact-box h2{font-size:26px; margin-bottom:14px;}
+  .contact-box p{color:var(--muted); margin-bottom:28px;}
+  .contact-links{display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+  .contact-links a{
+    font-family:var(--mono); font-size:13px;
+    border:1px solid var(--line); padding:10px 18px; border-radius:5px;
+  }
+  .contact-links a:hover{border-color:var(--gold); color:var(--gold);}
+
+  footer{
+    text-align:center; padding:30px 6vw; color:var(--muted);
+    font-family:var(--mono); font-size:11.5px; border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navwrap">
+    <div class="logo">HARISH<span>_MK</span></div>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div>
+    <div class="eyebrow">Available for opportunities</div>
+    <h1>Securing systems.<br>Breaking them <em>on purpose</em> first.</h1>
+    <p class="lead">
+      I'm Harish MK, a B.Tech Computer Science &amp; Engineering graduate specializing in
+      Cyber Security — with hands-on experience in vulnerability assessment,
+      software testing, and secure application development.
+    </p>
+    <div class="cta-row">
+      <a href="#contact" class="btn btn-primary">Get in touch</a>
+      <a href="#projects" class="btn btn-ghost">View projects</a>
+    </div>
+  </div>
+
+  <div class="term">
+    <div class="term-bar">
+      <span></span><span></span><span></span>
+      <span class="fname">harish@secure-shell</span>
+    </div>
+    <div class="term-body">
+      <div><span class="prompt">$</span> <span class="cmd">whoami</span></div>
+      <div class="out">harish_mk — cyber security &amp; QA engineer</div>
+
+      <div><span class="prompt">$</span> <span class="cmd">cat education.txt</span></div>
+      <div class="out">B.Tech CSE, Cyber Security specialization</div>
+
+      <div><span class="prompt">$</span> <span class="cmd">scan --skills</span></div>
+      <div class="out">
+        [<span class="k">OK</span>] Vulnerability Assessment<br>
+        [<span class="k">OK</span>] Software Testing (Manual/QA)<br>
+        [<span class="k">OK</span>] SIEM &amp; Log Monitoring<br>
+        [<span class="k">OK</span>] Secure App Development
+      </div>
+
+      <div><span class="prompt">$</span> <span class="cmd">status --availability</span></div>
+      <div class="out">open_to_work: true</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="scan-rule">
+    <span class="tag">MODULE 01</span>
+    <span class="bar"></span>
+    <span class="status">profile verified</span>
+  </div>
+  <div class="about-grid">
+    <div>
+      <h2 style="font-size:24px; margin-bottom:18px;">About</h2>
+      <p>
+        I'm Harish MK, a Computer Science and Engineering graduate specializing in
+        Cyber Security, with hands-on experience building secure, production-quality
+        software and testing it thoroughly before it ships.
+      </p>
+      <p>
+        My work sits at the intersection of two disciplines that are often treated
+        separately — security and quality assurance. I approach every system with the
+        same question a tester and an attacker both ask: <em>where does this break?</em>
+      </p>
+      <p>
+        I'm skilled in Python, Java, C++, and JavaScript, with practical experience in
+        vulnerability assessment, SIEM monitoring, manual software testing, RESTful API
+        design, and cloud deployment (AWS, Azure, Docker, Kubernetes).
+      </p>
+    </div>
+    <div class="stat-list">
+      <div class="stat-row"><span class="label">Degree</span><span class="val">B.Tech CSE</span></div>
+      <div class="stat-row"><span class="label">Specialization</span><span class="val">Cyber Security</span></div>
+      <div class="stat-row"><span class="label">Focus</span><span class="val">Security + QA</span></div>
+      <div class="stat-row"><span class="label">Status</span><span class="val">Open to Work</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="scan-rule">
+    <span class="tag">MODULE 02</span>
+    <span class="bar"></span>
+    <span class="status">scan complete</span>
+  </div>
+  <div class="sec-head">
+    <h2>Skills &amp; Technologies</h2>
+    <p>Core competencies across security, testing, and engineering.</p>
+  </div>
+  <div class="skill-grid">
+    <div class="skill-card">
+      <div class="icon">🛡️</div>
+      <h3>Cyber Security</h3>
+      <div class="chips">
+        <span class="chip">Vulnerability Assessment</span>
+        <span class="chip">SIEM / Splunk</span>
+        <span class="chip">Log Analysis</span>
+        <span class="chip">Threat Detection</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="icon">🧪</div>
+      <h3>Software Testing</h3>
+      <div class="chips">
+        <span class="chip">Manual Testing</span>
+        <span class="chip">Regression</span>
+        <span class="chip">Smoke &amp; Sanity</span>
+        <span class="chip">Defect Tracking</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="icon">💻</div>
+      <h3>Programming</h3>
+      <div class="chips">
+        <span class="chip">Python</span>
+        <span class="chip">Java</span>
+        <span class="chip">C++</span>
+        <span class="chip">JavaScript</span>
+        <span class="chip">SQL</span>
+        <span class="chip">Bash</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="icon">🌐</div>
+      <h3>Web &amp; APIs</h3>
+      <div class="chips">
+        <span class="chip">REST APIs</span>
+        <span class="chip">Flask</span>
+        <span class="chip">React</span>
+        <span class="chip">HTML/CSS</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="icon">☁️</div>
+      <h3>Cloud &amp; DevOps</h3>
+      <div class="chips">
+        <span class="chip">AWS</span>
+        <span class="chip">Azure</span>
+        <span class="chip">Docker</span>
+        <span class="chip">Kubernetes</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="icon">🗄️</div>
+      <h3>Data &amp; Systems</h3>
+      <div class="chips">
+        <span class="chip">MySQL</span>
+        <span class="chip">PostgreSQL</span>
+        <span class="chip">Linux</span>
+        <span class="chip">Git/GitHub</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="scan-rule">
+    <span class="tag">MODULE 03</span>
+    <span class="bar"></span>
+    <span class="status">records loaded</span>
+  </div>
+  <div class="sec-head">
+    <h2>Experience</h2>
+    <p>Roles that shaped my security and testing mindset.</p>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-top">
+      <h3>Junior Software Engineer (Part-Time)</h3>
+      <span class="exp-date">Jan 2025 – Jun 2025</span>
+    </div>
+    <div class="exp-org">[Company Name] — [Location]</div>
+    <ul>
+      <li>[Add your role details, responsibilities, and impact here]</li>
+      <li>[Add another bullet point]</li>
+    </ul>
+    <span class="placeholder-note">⚠ Placeholder — add company name and role details</span>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-top">
+      <h3>Manual Software Tester - Internship</h3>
+      <span class="exp-date">Jun 2024 – Jul 2024</span>
+    </div>
+    <div class="exp-org">E2 InfoSystem Pvt Ltd</div>
+    <ul>
+      <li>Executed end-to-end manual testing (functional, regression, smoke, and sanity) across software releases, helping ensure high-quality delivery with minimal production defects.</li>
+      <li>Identified, documented, and tracked defects using clear, reproducible test cases, collaborating in real time with developers to accelerate resolution speed and strengthen product reliability.</li>
+      <li>Partnered on requirement analysis and test planning to guarantee complete test coverage aligned with business and client expectations.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="scan-rule">
+    <span class="tag">MODULE 04</span>
+    <span class="bar"></span>
+    <span class="status">repositories linked</span>
+  </div>
+  <div class="sec-head">
+    <h2>Projects</h2>
+    <p>Selected work — links to follow.</p>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card">
+      <div class="proj-top">
+        <h3>SIEM-Splunk-Lab</h3>
+        <a href="https://github.com/harishmk7777-eng/SIEM-Splunk-Lab" class="proj-link">GitHub ↗</a>
+      </div>
+      <p>Distributed SIEM lab built on Splunk — ingests security event logs, runs SPL detection queries for brute-force and privilege escalation patterns, and visualizes alerts on real-time dashboards.</p>
+    </div>
+    <div class="proj-card">
+      <div class="proj-top">
+        <h3>[Project Name]</h3>
+        <a href="#" class="proj-link">GitHub ↗</a>
+      </div>
+      <p>[Add a short description of what this project does, the stack used, and the problem it solves.]</p>
+    </div>
+    <div class="proj-card">
+      <div class="proj-top">
+        <h3>Soc--Monitoring--Stack</h3>
+        <a href="https://github.com/harishmk7777-eng/Soc--Monitoring--Stack" class="proj-link">GitHub ↗</a>
+      </div>
+      <p>Containerized monitoring stack with Prometheus, Grafana, and Alertmanager — real-time metrics, dashboards, and automated alerting, deployed via Docker Compose and Kubernetes with an Nginx HTTPS reverse proxy.</p>
+    </div>
+    <div class="proj-card">
+      <div class="proj-top">
+        <h3>Cyber-security-Log-Analyzer</h3>
+        <a href="https://github.com/harishmk7777-eng/Cyber-security-Log-Analyzer" class="proj-link">GitHub ↗</a>
+      </div>
+      <p>Full-stack cybersecurity log analyzer built with Flask and SQL — uses regex-based pattern matching to classify and flag suspicious IPs, backed by a REST API and a Pytest suite with full edge case coverage.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="scan-rule">
+    <span class="tag">MODULE 05</span>
+    <span class="bar"></span>
+    <span class="status">channel open</span>
+  </div>
+  <div class="contact-box">
+    <h2>Let's connect</h2>
+    <p>Open to roles in cyber security, QA/software testing, and software engineering.</p>
+    <div class="contact-links">
+      <a href="mailto:mkharish.work@gmail.com">📧 mkharish.work@gmail.com</a>
+      <a href="tel:9791438258">📞 97914 38258</a>
+      <a href="#">💼 LinkedIn</a>
+      <a href="#">🐙 GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Harish MK — B.Tech CSE (Cyber Security)
+</footer>
+
+</body>
+</html>
